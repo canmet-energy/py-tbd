@@ -212,9 +212,9 @@ def _concave_convex(s1, s2, mth, concave):
     valid1 = isinstance(s1["angle"], (int, float)) and not isinstance(s1["angle"], bool)
     valid2 = isinstance(s2["angle"], (int, float)) and not isinstance(s2["angle"], bool)
     if not valid1:
-        return oslg.mismatch("s1 angle", s1["angle"], float, DBG, a)
+        return oslg.mismatch("s1 angle", s1["angle"], float, mth, DBG, a)
     if not valid2:
-        return oslg.mismatch("s1 angle", s2["angle"], float, DBG, a)
+        return oslg.mismatch("s2 angle", s2["angle"], float, mth, DBG, a)
 
     angle = 0
     if s2["angle"] > s1["angle"]:
@@ -672,9 +672,7 @@ def kiva(model=None, walls=None, floors=None, edges=None):
     accumulates its exposed perimeter from adjoining outdoor/foundation wall edges,
     then creates OpenStudio FoundationKiva objects and wires walls to them.
 
-    NOTE the parameter order is (model, walls, floors, edges) — the upstream YARD
-    comment lists (model, floors, walls, edges), which is wrong (tracked in
-    UPSTREAM.md). Returns True on success, False on invalid input / failure.
+    Returns True on success, False on invalid input / failure.
     """
     from ._helpers import osut  # heavy dep; imported lazily like in properties
     mth = "TBD::kiva"

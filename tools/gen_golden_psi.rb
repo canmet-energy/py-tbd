@@ -86,8 +86,8 @@ safe_out = safe_cases.map do |id, type|
 end
 
 golden = {
-  "_upstream_sha" => "dd6f12f8f2c24950485918c7eaca57d8f091a64d",
-  "_upstream_version" => "3.6.0",
+  "_upstream_sha" => "88bd0ae0c3ecd602d9a95322fef1de3e13f7e75a",
+  "_upstream_version" => "3.6.1",
   "khi_point" => stringify(khi.point),
   "psi" => psi_out,
   "safe" => safe_out

@@ -12,7 +12,7 @@ that ships with the Ruby gem is out of scope for v1.
 
 ## Status
 
-Feature-complete port of TBD `3.6.0` (commit `dd6f12f8` — see [`UPSTREAM.md`](UPSTREAM.md)).
+Feature-complete port of TBD `3.6.1` (commit `88bd0ae0` — see [`UPSTREAM.md`](UPSTREAM.md)).
 All of `psi.rb`, `geo.rb` and `ua.rb` are ported: the `KHI`/`PSI` libraries, the
 geometry/topology layer, the UA' reporting, and the full `inputs`/`derate`/
 `process`/`exit` engine.

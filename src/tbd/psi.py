@@ -273,8 +273,7 @@ class PSI:
         """Generate the shorthand `has`/`val` listings for PSI set `id`.
 
         Faithful port of PSI#gen. Returns True on success, False if the set is
-        unknown (logged). NOTE: several upstream typo-bugs are preserved verbatim
-        for parity — see the `# PARITY:` markers below and UPSTREAM.md.
+        unknown (logged).
         """
         mth = "TBD::gen"
         if id not in self._set:
@@ -325,9 +324,7 @@ class PSI:
         h["partyconcave"] = "partyconcave" in st
         h["partyconvex"] = "partyconvex" in st
         h["parapet"] = "parapet" in st
-        # PARITY: upstream bug psi.rb:545 — party-concave written from parapet,
-        # overwriting the correct h["partyconcave"] set just above.
-        h["partyconcave"] = "parapetconcave" in st
+        h["parapetconcave"] = "parapetconcave" in st
         h["parapetconvex"] = "parapetconvex" in st
         h["roof"] = "roof" in st
         h["roofconcave"] = "roofconcave" in st
@@ -342,12 +339,10 @@ class PSI:
         h["balconyconcave"] = "balconyconcave" in st
         h["balconyconvex"] = "balconyconvex" in st
         h["balconysill"] = "balconysill" in st
-        # PARITY: upstream bug psi.rb:560 — concave presence read from convex.
-        h["balconysillconcave"] = "balconysillconvex" in st
+        h["balconysillconcave"] = "balconysillconcave" in st
         h["balconysillconvex"] = "balconysillconvex" in st
         h["balconydoorsill"] = "balconydoorsill" in st
-        # PARITY: upstream bug psi.rb:563 — concave presence read from convex.
-        h["balconydoorsillconcave"] = "balconydoorsillconvex" in st
+        h["balconydoorsillconcave"] = "balconydoorsillconcave" in st
         h["balconydoorsillconvex"] = "balconydoorsillconvex" in st
         h["rimjoist"] = "rimjoist" in st
         h["rimjoistconcave"] = "rimjoistconcave" in st
@@ -355,16 +350,15 @@ class PSI:
         self._has[id] = h
 
         v = {}  # PSI-value (W/K per linear meter)
-        # Initial zero-fill (mirrors psi.rb:571-592, including the upstream typo
-        # keys :doorconvex and :skylightconvex, preserved for exact val parity).
+        # Initial zero-fill (mirrors psi.rb:571-592).
         v["door"] = 0; v["fenestration"] = 0; v["skylight"] = 0
         v["head"] = 0; v["headconcave"] = 0; v["headconvex"] = 0
         v["sill"] = 0; v["sillconcave"] = 0; v["sillconvex"] = 0
         v["jamb"] = 0; v["jambconcave"] = 0; v["jambconvex"] = 0
-        v["doorhead"] = 0; v["doorheadconcave"] = 0; v["doorconvex"] = 0
+        v["doorhead"] = 0; v["doorheadconcave"] = 0; v["doorheadconvex"] = 0
         v["doorsill"] = 0; v["doorsillconcave"] = 0; v["doorsillconvex"] = 0
         v["doorjamb"] = 0; v["doorjambconcave"] = 0; v["doorjambconvex"] = 0
-        v["skylighthead"] = 0; v["skylightheadconcave"] = 0; v["skylightconvex"] = 0
+        v["skylighthead"] = 0; v["skylightheadconcave"] = 0; v["skylightheadconvex"] = 0
         v["skylightsill"] = 0; v["skylightsillconcave"] = 0; v["skylightsillconvex"] = 0
         v["skylightjamb"] = 0; v["skylightjambconcave"] = 0; v["skylightjambconvex"] = 0
         v["spandrel"] = 0; v["spandrelconcave"] = 0; v["spandrelconvex"] = 0
@@ -501,9 +495,7 @@ class PSI:
         if h.get("parapet"): v["roofconcave"] = st.get("parapet")
         if h.get("parapet"): v["roofconvex"] = st.get("parapet")
         if h.get("parapetconcave"): v["roofconcave"] = st.get("parapetconcave")
-        # PARITY: upstream bug psi.rb:715 — RHS key ':parapetxonvex' is a typo
-        # that never exists, so this assigns None when the guard is truthy.
-        if h.get("parapetconvex"): v["roofconvex"] = st.get("parapetxonvex")
+        if h.get("parapetconvex"): v["roofconvex"] = st.get("parapetconvex")
         if h.get("roof"): v["roof"] = st.get("roof")
         if h.get("roof"): v["roofconcave"] = st.get("roof")
         if h.get("roof"): v["roofconvex"] = st.get("roof")
@@ -549,15 +541,12 @@ class PSI:
         if h.get("balcony"): v["balconysillconcave"] = st.get("balcony")
         if h.get("balcony"): v["balconysillconvex"] = st.get("balcony")
         if h.get("balconyconcave"): v["balconysillconcave"] = st.get("balconyconcave")
-        # PARITY: upstream bug psi.rb:761 — guard key ':balconycinvex' is a typo
-        # that is never present in `h`, so this branch is dead.
-        if h.get("balconycinvex"): v["balconysillconvex"] = st.get("balconyconvex")
+        if h.get("balconyconvex"): v["balconysillconvex"] = st.get("balconyconvex")
         if h.get("balcony"): v["balconydoorsill"] = st.get("balcony")
         if h.get("balcony"): v["balconydoorsillconcave"] = st.get("balcony")
         if h.get("balcony"): v["balconydoorsillconvex"] = st.get("balcony")
         if h.get("balconyconcave"): v["balconydoorsillconcave"] = st.get("balconyconcave")
-        # PARITY: upstream bug psi.rb:766 — same ':balconycinvex' typo, dead branch.
-        if h.get("balconycinvex"): v["balconydoorsillconvex"] = st.get("balconyconvex")
+        if h.get("balconyconvex"): v["balconydoorsillconvex"] = st.get("balconyconvex")
         if h.get("balconysill"): v["balconysill"] = st.get("balconysill")
         if h.get("balconysill"): v["balconysillconcave"] = st.get("balconysill")
         if h.get("balconysill"): v["balconysillconvex"] = st.get("balconysill")
@@ -580,13 +569,11 @@ class PSI:
         if h.get("rimjoistconvex"): v["rimjoistconvex"] = st.get("rimjoistconvex")
 
         mx = max(v["parapetconcave"], v["parapetconvex"])
-        # PARITY: upstream psi.rb:789 guards on @has[:parapet] (a set named
-        # "parapet"), never @has[id][:parapet]; that lookup is always falsy.
-        if not self._has.get("parapet"):
+        if not h["parapet"]:
             v["parapet"] = mx
 
         mx = max(v["roofconcave"], v["roofconvex"])
-        if not self._has.get("roof"):
+        if not h["roof"]:
             v["roof"] = mx
 
         self._val[id] = v
@@ -640,8 +627,6 @@ class PSI:
         sh = {"has": {}, "val": {}}
         id = oslg.trim(id)
         if id == "":
-            # PARITY: upstream psi.rb:985 references an undefined `a` here; the
-            # empty-id branch is effectively an error path.
             return oslg.mismatch("set ID", id, str, mth, ERR, sh)
         if id not in self._set:
             return oslg.hashkey(id, self._set, id, mth, ERR, sh)
@@ -1370,12 +1355,7 @@ def process(model=None, argh=None):
                         continue
                     farthest = point
                     farthest_V = origin_point_V
-                    # PARITY: upstream bug psi.rb:1741 assigns to a misspelled
-                    # `fathest_mag`, so `farthest_mag` never updates (stays 0).
-                    # The guard above is therefore effectively `> 0`, making
-                    # `farthest` the LAST qualifying wire point, not the farthest.
-                    # Reproduced verbatim (assign to a dead variable) for parity.
-                    fathest_mag = point_V_mag  # noqa: F841
+                    farthest_mag = point_V_mag
 
                 angle = reference_V.angle(farthest_V)
                 if angle is None:

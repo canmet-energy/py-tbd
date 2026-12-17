@@ -87,7 +87,7 @@ concave_out = cc_cases.map { |c| c.merge("result" => TBD.concave?(build_s(c["s1"
 convex_out  = cc_cases.map { |c| c.merge("result" => TBD.convex?(build_s(c["s1"]), build_s(c["s2"]))) }
 
 golden = {
-  "_upstream_sha" => "dd6f12f8f2c24950485918c7eaca57d8f091a64d",
+  "_upstream_sha" => "88bd0ae0c3ecd602d9a95322fef1de3e13f7e75a",
   "matches" => matches_out,
   "concave" => concave_out,
   "convex"  => convex_out,

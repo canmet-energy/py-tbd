@@ -820,7 +820,7 @@ def ua_md(ua=None, lang="en"):
             model += " (v%s)" % ua["version"]
         if model:
             report.append(model)
-        report.append("* TBD : v3.6.0")
+        report.append("* TBD : v3.6.1")
         report.append("* date : %s" % ua["date"])
 
         status = oslg.status()

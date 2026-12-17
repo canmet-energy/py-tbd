@@ -5,7 +5,7 @@ import tbd
 
 
 def test_version():
-    assert tbd.VERSION == "3.6.0"
+    assert tbd.VERSION == "3.6.1"
 
 
 def test_upstream_pin():

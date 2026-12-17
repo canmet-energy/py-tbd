@@ -11008,7 +11008,7 @@
       },
       {
         "psi": "poor (BETBG)",
-        "type": "grade",
+        "type": "gradeconvex",
         "length": 2.288141,
         "surfaces": [
           "Open area 1 Floor",
@@ -11223,7 +11223,7 @@
       },
       {
         "psi": "poor (BETBG)",
-        "type": "grade",
+        "type": "gradeconvex",
         "length": 2.142682,
         "surfaces": [
           "Open area 1 Floor",

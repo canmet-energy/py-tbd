@@ -4,6 +4,22 @@ All notable changes to `py-tbd` are documented here.
 
 ## [Unreleased]
 
+## [3.6.1]
+
+### Changed
+- Track Ruby TBD `3.6.1` (commit `88bd0ae0`). Upstream fixed all eleven
+  findings catalogued in `UPSTREAM.md`; the corresponding `PARITY`
+  reproductions in `psi.py` and `geo.py` are removed and the port follows the
+  corrected code. Goldens regenerated against 3.6.1.
+- Results: the `farthest_mag` fix in `process` changes concave/convex
+  classification of some edges (two seb.osm grade edges are now
+  `gradeconvex`). `PSI#shorthands` no longer returns stray `doorconvex` /
+  `skylightconvex` keys, and `has` for `balcony(door)sillconcave` /
+  `parapetconcave` now reflects the right keys.
+- `ua_md` reports `* TBD : v3.6.1`.
+
+## [3.6.0]
+
 ### Added
 - Project scaffold: package layout, `pyproject.toml`, dependency pins, upstream
   tracking (`UPSTREAM.md`, `version.py` SHA pin).

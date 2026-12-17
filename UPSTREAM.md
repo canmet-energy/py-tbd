@@ -9,9 +9,9 @@ records exactly which upstream revision the port mirrors and how to advance it.
 |---|---|
 | Upstream repo | https://github.com/rd2/tbd |
 | Branch | `develop` |
-| **Commit** | **`dd6f12f8f2c24950485918c7eaca57d8f091a64d`** |
-| Upstream version | `3.6.0` |
-| Pinned on | 2026-08-25 |
+| **Commit** | **`88bd0ae0c3ecd602d9a95322fef1de3e13f7e75a`** |
+| Upstream version | `3.6.1` |
+| Pinned on | 2026-08-27 |
 
 The same values are exported programmatically from `src/tbd/version.py`
 (`UPSTREAM_SHA`, `UPSTREAM_VERSION`) and asserted by `tests/unit/test_version.py`.
@@ -36,12 +36,27 @@ flags a method that needs re-porting.
 ## Upstream bug / warning log (to report to the authors)
 
 A running record of suspected bugs, typos, and questionable code found while
-porting. The port **reproduces each one verbatim** to keep golden parity (they
-are annotated in the code with `# PARITY: upstream bug psi.rb:NNN (SHA dd6f12f8)`),
-but they are collected here so they can be raised upstream. If upstream fixes any,
+porting. The port **reproduces each open one verbatim** to keep golden parity (they
+are annotated in the code with `# PARITY: upstream bug <file>:NNN`), and they
+are collected here so they can be raised upstream. If upstream fixes any,
 fix the Python side and regenerate goldens in the same PR.
 
 Status legend: 🔴 changes results · 🟡 latent/benign for built-in sets · ⚪ cosmetic.
+
+### Open
+
+- ⚪ **`geo.rb:339` — `reset_kiva` references an undefined local `model`.**
+  Reproduced in `geo.py` (see its `PARITY` comment).
+
+### Fixed upstream in TBD 3.6.1 (`88bd0ae`)
+
+All eleven findings logged against 3.6.0 (`dd6f12f8`) were fixed upstream in
+3.6.1 and the port now follows the corrected code; goldens were regenerated.
+Only #11 changed a golden result (two seb.osm edges classify as `gradeconvex`
+instead of `grade`; derating unchanged). #5 removes the stray `doorconvex` /
+`skylightconvex` keys from `PSI#shorthands` `val`.
+
+<details><summary>3.6.0 findings (historical)</summary>
 
 ### psi.rb — `PSI#gen`
 
@@ -116,12 +131,13 @@ Status legend: 🔴 changes results · 🟡 latent/benign for built-in sets · �
     hence concave/convex/flat classification of some edges (observed as a
     `grade` vs `gradeconvex` label flip on a seb.osm edge — numeric derating was
     unaffected there because the set's grade variants share one value, but other
-    sets/edges could differ materially). Reproduced verbatim in the port.
+    sets/edges could differ materially). 
 
-### ua.rb
 
-- `ua_md` hard-codes `"* TBD : v3.6.0"` while `ua_summary` uses the passed-in SDK
-  `:version`; two independent version sources.
+- (ua.rb) `ua_md` hard-coded `"* TBD : v3.6.0"` — bumped to `v3.6.1`; the
+  hard-coding itself remains.
+
+</details>
 
 ## Dependency bugs (to report to the dependency authors)
 
@@ -162,9 +178,9 @@ rd2/pyOSut.
 
 ## Update process
 
-1. `git -C <ruby-tbd> fetch && git log dd6f12f8..origin/develop -- lib/tbd/` —
+1. `git -C <ruby-tbd> fetch && git log 88bd0ae0..origin/develop -- lib/tbd/` —
    list changed methods since the pin.
-2. `git -C <ruby-tbd> diff dd6f12f8..<new> -- lib/tbd/psi.rb lib/tbd/geo.rb lib/tbd/ua.rb` —
+2. `git -C <ruby-tbd> diff 88bd0ae0..<new> -- lib/tbd/psi.rb lib/tbd/geo.rb lib/tbd/ua.rb` —
    apply equivalent Python edits method-by-method.
 3. Re-run `tools/gen_golden.rb` against `<new>` to regenerate `tests/fixtures/golden/`.
 4. Bump `UPSTREAM_SHA` / `UPSTREAM_VERSION` / `VERSION` in `src/tbd/version.py` and
