@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "py-tbd"
+name = "canmet-tbd"  # PyPI similarity check blocks "py-tbd" (pytbd/tbd exist); import stays `tbd`
 dynamic = ["version"]
 description = "Thermal Bridging & Derating (TBD) for OpenStudio — native Python port of the rd2/tbd Ruby gem"
 readme = "README.md"
@@ -20,9 +20,12 @@ classifiers = [
 ]
 dependencies = [
   "openstudio",
-  "oslg>=0.4.0",
-  "osut>=0.9.0",
-  "py-topolys @ git+https://github.com/canmet-energy/py-topolys.git",
+  # EXACT pins: the release is a verification baseline for canmet-btap, and a
+  # future osut/oslg release changing the installed engine without a consumer
+  # commit would defeat the version pin. py-topolys 0.1.0 is its v0.1.0 tag.
+  "oslg==0.4.0",
+  "osut==0.9.1",
+  "py-topolys==0.1.0",
   "jsonschema>=4",
 ]
 
